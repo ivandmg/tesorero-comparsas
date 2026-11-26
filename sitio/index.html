@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es-BO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a7a3d">
+<meta name="description" content="Cuotas, pagos QR, morosos, cuentas claras y credencial para los precarnavaleros, en un solo link. Ejemplo con una comparsa inventada.">
+<title>Tesorero digital · ejemplo para comparsas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="app/estilo.css">
+<link rel="icon" href="app/icono.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top"><div class="top-in"><small>Tesorero digital</small><h1>Las cuotas de la comparsa, sin cuaderno ni peleas</h1>
+<span class="sub">Ejemplo con una comparsa inventada: Los Jochis Fiesteros · 40 comparseros</span></div></header>
+<div class="franja"></div>
+<main class="wrap" style="padding-bottom:40px">
+  <section class="panel">
+    <h2>Cómo funciona</h2>
+    <ol class="pasos">
+      <li>El tesorero pega la lista de comparseros desde Excel.</li>
+      <li>Cada uno recibe por WhatsApp su <strong>link personal</strong>: ve cuánto debe, paga con QR y sube su comprobante.</li>
+      <li>El tesorero aprueba con un toque y se calcula solo quién está al día.</li>
+      <li>Recordatorio a los morosos con el mensaje ya escrito.</li>
+      <li>Cuentas claras para todo el grupo: lo recaudado y en qué se gastó.</li>
+      <li>Credencial con QR: en el precarnavalero solo entra quien está al día.</li>
+    </ol>
+  </section>
+  <div class="tarjetas">
+    <a class="tarjeta" href="ejemplo/tesorero/" style="text-decoration:none;color:inherit"><span class="ico">🧑‍💼</span><h2>Soy el tesorero</h2>
+      <span class="gris">Panel con todos los comparseros, comprobantes por revisar, cuotas, gastos y recordatorios.</span><span class="btn btn-primario">Abrir el panel</span></a>
+    <div class="tarjeta"><span class="ico">💃</span><h2>Soy comparsero</h2>
+      <span class="gris">Lo que ve cada uno al abrir su link de WhatsApp.</span>
+      <div class="fila-btn" id="ejemplosMiembro"><span class="gris chico">Cargando…</span></div></div>
+    <a class="tarjeta" href="ejemplo/cuentas/" style="text-decoration:none;color:inherit"><span class="ico">📊</span><h2>Cuentas claras</h2>
+      <span class="gris">La página que se comparte en el grupo: recaudado, gastos y caja. Sin exponer a nadie.</span><span class="btn btn-borde">Ver las cuentas</span></a>
+    <a class="tarjeta" href="ejemplo/puerta/" style="text-decoration:none;color:inherit"><span class="ico">🎭</span><h2>Puerta del precarnavalero</h2>
+      <span class="gris">El portero escanea la credencial: funciona sin internet y no deja pasar a quien debe.</span><span class="btn btn-borde">Abrir la puerta</span></a>
+  </div>
+  <section class="panel">
+    <h2>Pruébalo en 1 minuto</h2>
+    <ol class="pasos gris">
+      <li>Abre la cuenta de <strong id="nombreDebe">un comparsero que debe</strong> y sube cualquier foto como comprobante.</li>
+      <li>Abre el panel del tesorero → <strong>Revisar</strong> → <strong>Aprobar</strong>.</li>
+      <li>Vuelve a su cuenta: ya está al día y le apareció la credencial.</li>
+      <li>Abre la puerta y prueba los casos de ejemplo.</li>
+    </ol>
+    <p class="gris chico" style="margin:0">Todo se guarda solo en este celular. Comparsa, nombres, montos y QR son inventados: el QR de pago no sirve para pagar.</p>
+    <button class="btn btn-borde" id="reiniciar">Volver a empezar el ejemplo</button>
+  </section>
+</main>
+<script src="app/nucleo.js"></script>
+<script src="app/firma.js"></script>
+<script src="app/comun.js"></script>
+<script src="app/ejemplo.js"></script>
+<script src="app/vitrina.js"></script>
+</body>
+</html>

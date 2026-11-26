@@ -1,0 +1,5 @@
+# Claves, contraseñas y datos de cada cliente: nunca a GitHub
+privado/
+*.env
+.DS_Store
+node_modules/

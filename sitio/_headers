@@ -1,0 +1,17 @@
+# Cabeceras de Cloudflare Pages (se leen al publicar)
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://drive.google.com https://*.googleusercontent.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+# Links personales y paneles: nunca en Google
+/ejemplo/m/*
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer
+/ejemplo/tesorero/*
+  X-Robots-Tag: noindex, nofollow
+/ejemplo/puerta/*
+  X-Robots-Tag: noindex, nofollow
