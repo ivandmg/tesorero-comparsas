@@ -2,7 +2,7 @@
    PÁGINA PRINCIPAL · Tesorero digital
    Para cambiar el número de WhatsApp o los precios, edita solo esto.
    ========================================================= */
-const WHATSAPP = ""; // ← número de WhatsApp del negocio con código de país, solo dígitos (ej.: 5917xxxxxxx). Vacío = botones al ejemplo.
+const WHATSAPP = "59165060795"; // número de WhatsApp del negocio con código de país, solo dígitos
 
 const PLANES = [
   { nombre: "Comparsa chica", hasta: 50, precio: 300, nota: "Hasta 50 comparseros" },

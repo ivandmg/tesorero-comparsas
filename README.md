@@ -34,7 +34,7 @@ Google Apps Script con Google Sheets y Drive.
 
 ## Página principal: lo que se cambia a mano
 - **WhatsApp del negocio y precios:** arriba de `sitio/app/portada.js` (`WHATSAPP`, `PLANES`, `POR_PERSONA`).
-  Sin número, los botones de contacto llevan al ejemplo en vivo.
+  Sin número (vacío), los botones de contacto llevan al ejemplo en vivo.
 - **Dominio:** `sitio/index.html` usa `https://tesorero-comparsas.pages.dev/` en `canonical`, `og:url` y `og:image`
   (la vista previa de WhatsApp necesita la dirección completa). Si el proyecto de Cloudflare tiene otro nombre o
   dominio propio, cámbialo ahí.
