@@ -133,7 +133,7 @@
     const l = filtrados();
     return `<section class="panel">
       <div class="panel-head"><h2>${mayus(T.miembros)} (${a.length})</h2>
-        <div class="fila-btn"><button class="btn btn-sm btn-borde" data-acc="pegar">📋 Pegar desde Excel</button><button class="btn btn-sm btn-primario" data-acc="agregar">+ Agregar</button></div></div>
+        <div class="fila-btn"><button class="btn btn-sm btn-borde" data-acc="exportar">⬇️ Descargar Excel</button><button class="btn btn-sm btn-borde" data-acc="pegar">📋 Pegar desde Excel</button><button class="btn btn-sm btn-primario" data-acc="agregar">+ Agregar</button></div></div>
       <input type="search" class="buscar" id="buscar" placeholder="Buscar por nombre o celular…" aria-label="Buscar">
       <div class="filtros">${fs.map(([k, t, n]) => `<button data-acc="filtro" data-f="${k}" class="${filtro === k ? "on" : ""}">${t} · ${n}</button>`).join("")}</div>
       ${filtro === "deben" && l.length ? `<button class="btn btn-wa btn-sm" data-acc="recordarTodos">📣 Recordar a los ${l.length}</button>` : ""}
@@ -339,6 +339,22 @@
     h.el.addEventListener("submit", async (e) => { await enviarForm(e); h.cerrar(); });
   }
 
+  /* ---------- Descargar la lista (CSV que abre Excel) ---------- */
+  function exportar() {
+    const celda = (t) => { const v = String(t ?? ""); return /[";\n]/.test(v) || /^[=+\-@]/.test(v) ? '"' + (/^[=+\-@]/.test(v) ? "'" : "") + v.replace(/"/g, '""') + '"' : v; };
+    const filas = [["Nombre", "Celular", "Grupo o bloque", "Estado", "Debe (Bs)", "Pagado (Bs)", "Al día hasta", "En revisión (Bs)"]];
+    activos().slice().sort((a, b) => a.nombre.localeCompare(b.nombre, "es")).forEach((m) => {
+      const e = r.estados[m.id];
+      filas.push([m.nombre, m.cel, m.extra || "", e.alDia ? "Al día" : "Debe", e.deuda, e.pagado, e.alDia ? e.hasta || "toda la gestión" : "", e.enRevision]);
+    });
+    const csv = "\ufeff" + filas.map((f) => f.map(celda).join(";")).join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    a.download = `${st.grupo.nombre.replace(/[^\p{L}\d]+/gu, "-")}-${hoy}.csv`;
+    document.body.appendChild(a); a.click(); a.remove();
+    aviso("Lista descargada");
+  }
+
   /* ---------- Ajustes ---------- */
   function ajustes() {
     const g = st.grupo;
@@ -389,6 +405,7 @@
       case "pegar": pegar(); break;
       case "agregar": agregar(); break;
       case "ajustes": ajustes(); break;
+      case "exportar": exportar(); break;
       case "recordarTodos": listaWhatsApp("recordar"); break;
       case "enviarLinks": listaWhatsApp("links"); break;
       case "cuota": formCuota(a.dataset.c); break;

@@ -7,7 +7,7 @@
   const alDia = activos.find((m) => r.estados[m.id].alDia);
   const debe = activos.find((m) => !r.estados[m.id].alDia && !revisar.has(m.id));
   const enRev = activos.find((m) => revisar.has(m.id));
-  const link = async (m) => `ejemplo/m/?id=${m.id}&c=${await Datos.firmarLink(m.id)}`;
+  const link = async (m) => `m/?id=${m.id}&c=${await Datos.firmarLink(m.id)}`;
   const casos = [];
   if (alDia) casos.push([alDia, "Al día", "btn-primario"]);
   if (debe) casos.push([debe, "Debe " + bs(r.estados[debe.id].deuda), "btn-borde"]);

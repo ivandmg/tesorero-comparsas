@@ -3,56 +3,267 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0a7a3d">
-<meta name="description" content="Cuotas, pagos QR, morosos, cuentas claras y credencial para los precarnavaleros, en un solo link. Ejemplo con una comparsa inventada.">
-<title>Tesorero digital · ejemplo para comparsas</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="app/estilo.css">
+<title>Tesorero digital · Cuotas de la comparsa sin perseguir a nadie</title>
+<meta name="description" content="Para tesoreros de comparsas del Carnaval cruceño: cada comparsero ve cuánto debe en su link, paga con QR y sube su comprobante. Recordatorios a morosos, cuentas claras y credencial con QR para los precarnavaleros.">
+<link rel="canonical" href="https://tesorero-comparsas.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tesorero digital">
+<meta property="og:locale" content="es_BO">
+<meta property="og:title" content="Tesorero digital · Las cuotas de la comparsa, sin cuaderno ni peleas">
+<meta property="og:description" content="Link personal para cada comparsero, pagos con QR, recordatorios a los que deben, cuentas claras y credencial con QR para el precarnavalero.">
+<meta property="og:url" content="https://tesorero-comparsas.pages.dev/">
+<meta property="og:image" content="https://tesorero-comparsas.pages.dev/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#006b33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Outfit:wght@400;500;600;700&display=swap">
 <link rel="icon" href="app/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app/portada.css">
 </head>
 <body>
-<header class="top"><div class="top-in"><small>Tesorero digital</small><h1>Las cuotas de la comparsa, sin cuaderno ni peleas</h1>
-<span class="sub">Ejemplo con una comparsa inventada: Los Jochis Fiesteros · 40 comparseros</span></div></header>
-<div class="franja"></div>
-<main class="wrap" style="padding-bottom:40px">
-  <section class="panel">
-    <h2>Cómo funciona</h2>
-    <ol class="pasos">
-      <li>El tesorero pega la lista de comparseros desde Excel.</li>
-      <li>Cada uno recibe por WhatsApp su <strong>link personal</strong>: ve cuánto debe, paga con QR y sube su comprobante.</li>
-      <li>El tesorero aprueba con un toque y se calcula solo quién está al día.</li>
-      <li>Recordatorio a los morosos con el mensaje ya escrito.</li>
-      <li>Cuentas claras para todo el grupo: lo recaudado y en qué se gastó.</li>
-      <li>Credencial con QR: en el precarnavalero solo entra quien está al día.</li>
-    </ol>
-  </section>
-  <div class="tarjetas">
-    <a class="tarjeta" href="ejemplo/tesorero/" style="text-decoration:none;color:inherit"><span class="ico">🧑‍💼</span><h2>Soy el tesorero</h2>
-      <span class="gris">Panel con todos los comparseros, comprobantes por revisar, cuotas, gastos y recordatorios.</span><span class="btn btn-primario">Abrir el panel</span></a>
-    <div class="tarjeta"><span class="ico">💃</span><h2>Soy comparsero</h2>
-      <span class="gris">Lo que ve cada uno al abrir su link de WhatsApp.</span>
-      <div class="fila-btn" id="ejemplosMiembro"><span class="gris chico">Cargando…</span></div></div>
-    <a class="tarjeta" href="ejemplo/cuentas/" style="text-decoration:none;color:inherit"><span class="ico">📊</span><h2>Cuentas claras</h2>
-      <span class="gris">La página que se comparte en el grupo: recaudado, gastos y caja. Sin exponer a nadie.</span><span class="btn btn-borde">Ver las cuentas</span></a>
-    <a class="tarjeta" href="ejemplo/puerta/" style="text-decoration:none;color:inherit"><span class="ico">🎭</span><h2>Puerta del precarnavalero</h2>
-      <span class="gris">El portero escanea la credencial: funciona sin internet y no deja pasar a quien debe.</span><span class="btn btn-borde">Abrir la puerta</span></a>
+
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="#inicio"><span class="logo-mask" aria-hidden="true">🎭</span>Tesorero<span> digital</span></a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#como">Cómo funciona</a>
+      <a href="#ejemplos">Ejemplos</a>
+      <a href="#funciones">Funciones</a>
+      <a href="#precios">Precios</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="btn btn-wa btn-sm" data-wa="Hola, quiero información del Tesorero digital para mi comparsa" href="ejemplo/">WhatsApp</a>
   </div>
-  <section class="panel">
-    <h2>Pruébalo en 1 minuto</h2>
-    <ol class="pasos gris">
-      <li>Abre la cuenta de <strong id="nombreDebe">un comparsero que debe</strong> y sube cualquier foto como comprobante.</li>
-      <li>Abre el panel del tesorero → <strong>Revisar</strong> → <strong>Aprobar</strong>.</li>
-      <li>Vuelve a su cuenta: ya está al día y le apareció la credencial.</li>
-      <li>Abre la puerta y prueba los casos de ejemplo.</li>
-    </ol>
-    <p class="gris chico" style="margin:0">Todo se guarda solo en este celular. Comparsa, nombres, montos y QR son inventados: el QR de pago no sirve para pagar.</p>
-    <button class="btn btn-borde" id="reiniciar">Volver a empezar el ejemplo</button>
+</header>
+
+<main>
+  <!-- ============ PORTADA ============ -->
+  <section class="hero" id="inicio">
+    <div class="confeti" aria-hidden="true"></div>
+    <svg class="serpentina s1" viewBox="0 0 300 120" aria-hidden="true"><path d="M5 60 C 40 5, 70 115, 105 60 S 170 5, 205 60 S 270 115, 295 60"/></svg>
+    <svg class="serpentina s2" viewBox="0 0 300 120" aria-hidden="true"><path d="M5 60 C 40 5, 70 115, 105 60 S 170 5, 205 60 S 270 115, 295 60"/></svg>
+    <div class="hero-in">
+      <div class="hero-txt">
+        <p class="kicker">Carnaval cruceño 2027 · para tesoreros de comparsa</p>
+        <h1>Cobra las cuotas de la comparsa <mark>sin perseguir a nadie</mark></h1>
+        <p class="lead">Cada comparsero tiene su link: ve cuánto debe, paga con el QR de la comparsa y sube su comprobante. Tú apruebas con un toque y todo se calcula solo. Al precarnavalero entra solo quien está al día.</p>
+        <div class="hero-cta">
+          <a class="btn btn-amarillo" href="ejemplo/">Probar el ejemplo en vivo</a>
+          <a class="btn btn-blanco" data-wa="Hola, quiero el Tesorero digital para mi comparsa" href="#precios">Lo quiero para mi comparsa</a>
+        </div>
+        <ul class="hero-datos">
+          <li><strong>Sin apps</strong><span>todo por un link de WhatsApp</span></li>
+          <li><strong>Pago QR</strong><span>la plata va directo a la cuenta de la comparsa</span></li>
+          <li><strong>30 a 200</strong><span>comparseros</span></li>
+        </ul>
+      </div>
+      <div class="hero-celus" aria-hidden="true">
+        <div class="cel cel-atras"><img src="img/panel.jpg" alt="" width="390" height="780"></div>
+        <div class="cel cel-frente"><img src="img/credencial.jpg" alt="" width="390" height="780"></div>
+        <span class="sticker">¡Al día! ✓</span>
+      </div>
+    </div>
+  </section>
+  <div class="banderines" aria-hidden="true"></div>
+
+  <!-- ============ EL PROBLEMA ============ -->
+  <section class="bloque" id="problema">
+    <div class="bloque-in">
+      <p class="kicker">¿Te suena?</p>
+      <h2>Ser tesorero no debería arruinarte el carnaval</h2>
+      <div class="problemas">
+        <article><span class="emo">📸</span><h3>Capturas sueltas</h3><p>Comprobantes de QR que llegan por WhatsApp a cualquier hora y se pierden entre stickers y audios.</p></article>
+        <article><span class="emo">📒</span><h3>Cuaderno o Excel</h3><p>Anotar a mano quién pagó qué cuota, sumar, volver a sumar… y que nunca cuadre.</p></article>
+        <article><span class="emo">🏃</span><h3>Perseguir morosos</h3><p>Escribirle uno por uno a los que deben, y que todos digan «yo ya te pagué».</p></article>
+        <article><span class="emo">💥</span><h3>Peleas por la plata</h3><p>Al final de la gestión nadie sabe cuánto entró ni en qué se gastó. Y arde Troya.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CÓMO FUNCIONA ============ -->
+  <section class="bloque verde" id="como">
+    <div class="bloque-in">
+      <p class="kicker">Cómo funciona</p>
+      <h2>Cuatro pasos y la tesorería se ordena sola</h2>
+      <ol class="pasos">
+        <li><span>1</span><h3>Pegas tu lista</h3><p>Copias los nombres y celulares desde tu Excel o del grupo de WhatsApp y los pegas. Cargas las cuotas con sus fechas.</p></li>
+        <li><span>2</span><h3>Cada uno recibe su link</h3><p>Le mandas a cada comparsero su link personal por WhatsApp, con el mensaje ya escrito. Sin apps ni contraseñas.</p></li>
+        <li><span>3</span><h3>Pagan y suben el comprobante</h3><p>Ven cuánto deben, pagan con el QR de la comparsa y suben la captura. A ti te llega a <em>Por revisar</em>.</p></li>
+        <li><span>4</span><h3>Apruebas y listo</h3><p>Con un toque queda pagado. Se calcula solo quién está al día, quién debe y cuánto hay en caja.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ EJEMPLOS ============ -->
+  <section class="bloque" id="ejemplos">
+    <div class="bloque-in">
+      <p class="kicker">Ejemplos</p>
+      <h2>Mira cómo se ve</h2>
+      <p class="sub">Capturas del ejemplo con la comparsa inventada <strong>Los Jochis Fiesteros</strong>. Puedes probarlo todo desde tu celular: subir un comprobante, aprobarlo y ver cómo aparece la credencial.</p>
+      <div class="galeria" id="galeria">
+        <figure><div class="cel"><img src="img/panel.jpg" alt="Panel del tesorero: recaudado, en caja, por cobrar y quiénes están al día" loading="lazy" width="390" height="780"></div>
+          <figcaption><h3>Panel del tesorero</h3><p>Recaudado, caja, quién debe y lo que toca hacer hoy.</p><a href="ejemplo/tesorero/">Probar ▸</a></figcaption></figure>
+        <figure><div class="cel"><img src="img/revisar.jpg" alt="Comprobantes por revisar con botones Aprobar y Rechazar" loading="lazy" width="390" height="780"></div>
+          <figcaption><h3>Comprobantes por revisar</h3><p>Ves la captura, corriges el monto si hace falta y apruebas.</p><a href="ejemplo/tesorero/#revisar">Probar ▸</a></figcaption></figure>
+        <figure><div class="cel"><img src="img/debe.jpg" alt="Link personal de una comparsera que debe Bs 200" loading="lazy" width="390" height="780"></div>
+          <figcaption><h3>Link del comparsero</h3><p>Cuánto debe, el QR para pagar y dónde subir el comprobante.</p><a href="ejemplo/">Probar ▸</a></figcaption></figure>
+        <figure><div class="cel"><img src="img/credencial.jpg" alt="Credencial con QR de un comparsero al día" loading="lazy" width="390" height="780"></div>
+          <figcaption><h3>Credencial con QR</h3><p>Aparece sola cuando está al día. Funciona con una captura.</p><a href="ejemplo/">Probar ▸</a></figcaption></figure>
+        <figure><div class="cel"><img src="img/recordar.jpg" alt="Lista de los que deben con botón Enviar por WhatsApp" loading="lazy" width="390" height="780"></div>
+          <figcaption><h3>Recordar a los que deben</h3><p>La lista de morosos con el mensaje listo para cada uno.</p><a href="ejemplo/tesorero/">Probar ▸</a></figcaption></figure>
+        <figure><div class="cel"><img src="img/cuentas.jpg" alt="Cuentas claras: recaudado, gastado y en caja" loading="lazy" width="390" height="780"></div>
+          <figcaption><h3>Cuentas claras</h3><p>Para el grupo: lo recaudado y en qué se gastó.</p><a href="ejemplo/cuentas/">Probar ▸</a></figcaption></figure>
+        <figure><div class="cel"><img src="img/puerta.jpg" alt="Puerta del precarnavalero: al día, puede pasar" loading="lazy" width="390" height="780"></div>
+          <figcaption><h3>Puerta del precarnavalero</h3><p>Escanea la credencial y dice si puede pasar.</p><a href="ejemplo/puerta/">Probar ▸</a></figcaption></figure>
+      </div>
+      <div class="centro"><a class="btn btn-verde" href="ejemplo/">Abrir el ejemplo completo</a></div>
+    </div>
+  </section>
+
+  <!-- ============ WHATSAPP ============ -->
+  <section class="bloque suave" id="whatsapp">
+    <div class="bloque-in dos-col">
+      <div>
+        <p class="kicker">Recordatorios</p>
+        <h2>El mensaje ya va escrito, con lo que debe cada uno</h2>
+        <p>Tocas <strong>Recordar a los que deben</strong> y te sale la lista. En cada uno, <strong>Enviar</strong> abre WhatsApp con su nombre, cuánto debe, qué cuotas y su link para pagar. Tú solo le das enviar.</p>
+        <ul class="checks">
+          <li>Mensajes que puedes cambiar a tu estilo.</li>
+          <li>Marca a quién ya le recordaste hoy.</li>
+          <li>Aviso general para el grupo, sin nombres ni montos: nadie queda expuesto.</li>
+        </ul>
+      </div>
+      <div class="chat" aria-label="Ejemplo de mensaje de WhatsApp">
+        <div class="chat-top"><span class="chat-av">D</span><div><strong>Daniela</strong><small>en línea</small></div></div>
+        <div class="chat-cuerpo">
+          <div class="burbuja">Hola Daniela 👋 te escribe Marcelo, tesorero de <strong>Comparsa Los Jochis Fiesteros</strong>.<br><br>Tienes pendiente <strong>Bs 200</strong> (Cuota 1, Cuota 2).<br>Puedes pagar con QR y subir tu comprobante aquí 👇<br><span class="enlace">tesorero-comparsas.pages.dev/…</span><br><br>Recuerda que para entrar al 1er precarnavalero hay que estar al día. ¡Gracias! 🎉<small>21:04 ✓✓</small></div>
+          <div class="burbuja ella">Ya pagué 🙏 te subí el comprobante<small>21:11</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PUERTA ============ -->
+  <section class="bloque oscuro" id="puerta">
+    <div class="confeti suave" aria-hidden="true"></div>
+    <div class="bloque-in dos-col">
+      <div class="cel cel-sombra"><img src="img/puerta.jpg" alt="Puerta del precarnavalero mostrando AL DÍA · PUEDE PASAR" loading="lazy" width="390" height="780"></div>
+      <div>
+        <p class="kicker">Precarnavaleros</p>
+        <h2>En la puerta, solo entra quien está al día</h2>
+        <p>Cada comparsero al día tiene su credencial con QR. El portero la escanea con su celular y en un segundo sabe si puede pasar.</p>
+        <ul class="checks">
+          <li><strong>Funciona sin internet:</strong> la credencial se revisa en el mismo celular del portero.</li>
+          <li><strong>No se puede falsificar:</strong> un QR inventado o cambiado sale «no válida».</li>
+          <li><strong>No sirve prestada:</strong> si ya entró, avisa «ya entró» y a qué hora.</li>
+          <li><strong>Se vence sola:</strong> dice «al día hasta» la próxima cuota. Si deja de pagar, no pasa.</li>
+          <li>Si la cámara falla, se escribe el código que está debajo del QR.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FUNCIONES ============ -->
+  <section class="bloque" id="funciones">
+    <div class="bloque-in">
+      <p class="kicker">Funciones</p>
+      <h2>Todo lo que incluye</h2>
+      <div class="funciones">
+        <article><span>📋</span><h3>Pegar desde Excel</h3><p>Pegas la lista tal cual. Detecta nombre y celular, y no repite a los que ya estaban.</p></article>
+        <article><span>🔗</span><h3>Link personal y seguro</h3><p>Cada link va firmado: nadie puede ver la cuenta de otro cambiando el link.</p></article>
+        <article><span>📲</span><h3>Pago con tu QR</h3><p>Subes el QR de cobro de la cuenta de la comparsa. La plata nunca pasa por nosotros.</p></article>
+        <article><span>🧾</span><h3>Comprobantes en orden</h3><p>Todos en un solo lugar para aprobar o rechazar con motivo. El comparsero ve la respuesta.</p></article>
+        <article><span>💵</span><h3>Pagos en efectivo</h3><p>Anotas lo que te pagan en mano o marcas una cuota como pagada.</p></article>
+        <article><span>🧮</span><h3>Cálculo automático</h3><p>Quién está al día, quién debe, cuánto y desde cuándo. Pagos a medias incluidos.</p></article>
+        <article><span>📣</span><h3>Recordatorios listos</h3><p>Mensaje de WhatsApp con la deuda de cada uno, y un aviso general para el grupo.</p></article>
+        <article><span>📊</span><h3>Cuentas claras</h3><p>Página para el grupo con lo recaudado, gastos y caja. No muestra cuánto debe cada persona.</p></article>
+        <article><span>💸</span><h3>Gastos con factura</h3><p>Anotas cada gasto (banda, poleras, local…) con foto del recibo.</p></article>
+        <article><span>🎭</span><h3>Credencial con QR</h3><p>Para los precarnavaleros, válida mientras esté al día.</p></article>
+        <article><span>🚪</span><h3>Puerta sin internet</h3><p>El portero valida desde su celular y anota quién entró.</p></article>
+        <article><span>⬇️</span><h3>Descargar Excel</h3><p>La lista con el estado de cada uno, cuando la necesites.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRECIOS ============ -->
+  <section class="bloque suave" id="precios">
+    <div class="confeti suave" aria-hidden="true"></div>
+    <div class="bloque-in">
+      <p class="kicker">Precios</p>
+      <h2>Un solo pago por toda la gestión</h2>
+      <p class="lanzamiento"><span class="lanz-tag">Lanzamiento</span><span>Precios especiales para las primeras comparsas del Carnaval 2027.</span></p>
+      <div class="planes" id="planes"></div>
+      <p class="sub centro" id="porPersona"></p>
+      <div class="incluye">
+        <h3>Todos los planes incluyen</h3>
+        <ul class="checks dos">
+          <li>Todas las funciones, sin límite de mensajes ni comprobantes.</li>
+          <li>Te lo dejamos listo: cargamos tu lista, tus cuotas y tu QR.</li>
+          <li>Puerta para todos los precarnavaleros de la gestión.</li>
+          <li>Ayuda por WhatsApp durante la gestión.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONDOMINIOS ============ -->
+  <section class="bloque" id="condominios">
+    <div class="bloque-in">
+      <div class="condominio">
+        <span class="emo">🏢</span>
+        <div>
+          <p class="kicker">Próximamente · desde marzo 2027</p>
+          <h2>¿Administras un condominio?</h2>
+          <p>Lo mismo para las expensas: cada departamento con su link, pago con QR, recordatorios a los morosos y cuentas claras para los vecinos.</p>
+        </div>
+        <a class="btn btn-verde" data-wa="Hola, administro un condominio y me interesa el Tesorero digital para las expensas" href="#preguntas">Avísame cuando esté</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PREGUNTAS ============ -->
+  <section class="bloque suave" id="preguntas">
+    <div class="bloque-in angosto">
+      <p class="kicker">Preguntas</p>
+      <h2>Lo que más nos preguntan</h2>
+      <details><summary>¿Los comparseros tienen que instalar algo?</summary><p>No. Cada uno recibe un link por WhatsApp y lo abre en su navegador, como cualquier página. No hay que crear cuentas ni recordar contraseñas.</p></details>
+      <details><summary>¿La plata pasa por ustedes?</summary><p>No. Los comparseros pagan con el QR de cobro de la cuenta de la comparsa, de cualquier banco. Nosotros solo ordenamos los comprobantes y las cuentas.</p></details>
+      <details><summary>¿Y los que pagan en efectivo?</summary><p>El tesorero lo anota en su panel con un toque («Registrar pago» o «Marcar pagada») y cuenta igual que un pago por QR.</p></details>
+      <details><summary>¿Cómo sé que el comprobante es real?</summary><p>Nada se da por pagado solo. El comprobante llega a <em>Por revisar</em>; tú revisas en la app de tu banco que la plata llegó y recién apruebas. Si no llegó, lo rechazas con el motivo y el comparsero lo ve en su link.</p></details>
+      <details><summary>¿Quién puede ver cuánto debo?</summary><p>Solo tú, en tu link personal, y el tesorero. La página de cuentas claras muestra los totales del grupo, nunca cuánto debe cada persona.</p></details>
+      <details><summary>¿Qué pasa si en el precarnavalero no hay señal?</summary><p>La puerta funciona igual: la credencial se revisa en el celular del portero, sin internet. Solo hay que abrir la página de la puerta una vez antes, con señal.</p></details>
+      <details><summary>¿Y si alguien le presta su credencial a otro?</summary><p>La credencial lleva el nombre del comparsero, y la puerta avisa si ya entró, con la hora. Así no sirve para que entren dos.</p></details>
+      <details><summary>¿Puedo seguir usando mi Excel?</summary><p>Sí. Pegas tu lista desde Excel para empezar y puedes descargar la lista actualizada con el estado de cada uno cuando quieras.</p></details>
+      <details><summary>¿Sirve si somos más de 200?</summary><p>Sí. Escríbenos y te cotizamos según la cantidad de comparseros.</p></details>
+    </div>
+  </section>
+
+  <!-- ============ CIERRE ============ -->
+  <section class="cta-final">
+    <div class="confeti" aria-hidden="true"></div>
+    <h2>¡Que la plata no arruine el carnaval! 🎉</h2>
+    <p>Escríbenos y dejamos lista la tesorería de tu comparsa.</p>
+    <div class="hero-cta centro">
+      <a class="btn btn-amarillo" data-wa="Hola, quiero el Tesorero digital para mi comparsa" href="ejemplo/">Escribir por WhatsApp</a>
+      <a class="btn btn-blanco" href="ejemplo/">Ver el ejemplo</a>
+    </div>
   </section>
 </main>
-<script src="app/nucleo.js"></script>
-<script src="app/firma.js"></script>
-<script src="app/comun.js"></script>
-<script src="app/ejemplo.js"></script>
-<script src="app/vitrina.js"></script>
+
+<div class="banderines" aria-hidden="true"></div>
+<footer class="pie">
+  <p class="logo">🎭 Tesorero<span> digital</span></p>
+  <p>Cuotas, pagos QR y cuentas claras para comparsas del Carnaval cruceño. Santa Cruz, Bolivia.</p>
+  <p class="peq">© <span id="anio">2026</span> Tesorero digital · <a href="privacidad.html">Privacidad</a> · <a href="ejemplo/">Ejemplo en vivo</a></p>
+</footer>
+
+<a class="wa-flotante" data-wa="Hola, quiero información del Tesorero digital para mi comparsa" href="ejemplo/" aria-label="Escribir por WhatsApp" hidden>
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.5.7 4.8 2 6.9L3 29l6.7-2.2c2 1.1 4.1 1.6 6.3 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23c-2 0-3.9-.6-5.6-1.6l-.4-.2-4 1.3 1.3-3.9-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.3 9.8 10.1 5.1 16 5.1S26.7 9.8 26.7 15.6 21.9 26 16 26zm5.8-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1s0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5s0-.4 0-.6-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.1 1.4 3.4c.2.2 2.3 3.6 5.6 4.9 2.8 1.1 3.3.9 3.9.8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<script src="app/portada.js"></script>
 </body>
 </html>

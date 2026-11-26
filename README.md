@@ -9,7 +9,11 @@ Google Apps Script con Google Sheets y Drive.
 
 | Carpeta | Qué es | ¿Se publica? |
 |---|---|---|
-| `sitio/` | La web: vitrina del ejemplo (`index.html`) y las 4 páginas del ejemplo (`ejemplo/`) | **Sí** |
+| `sitio/index.html` | Página principal del servicio (estilo carnavalero): ejemplos, funciones, precios y preguntas | **Sí** |
+| `sitio/ejemplo/` | Ejemplo en vivo: vitrina y las 4 páginas (tesorero, comparsero `m/`, cuentas, puerta) | **Sí** |
+| `sitio/img/` | Capturas del ejemplo y la imagen para compartir (`compartir.jpg`, 1200×630) | Sí |
+| `sitio/privacidad.html` | Privacidad | Sí |
+| `herramientas/capturas.js` | Vuelve a sacar las capturas de `sitio/img/` (Playwright) | No |
 | `sitio/app/` | Código compartido (abajo) | Sí |
 | `ventas/` | Preguntas para entrevistar tesoreros y mensajes de contacto | No |
 | `pruebas/` | Pruebas del núcleo y las firmas | No |
@@ -27,6 +31,14 @@ Google Apps Script con Google Sheets y Drive.
 | `puerta.js` | Control de ingreso al precarnavalero con cámara; valida sin internet. |
 | `comun.js`, `estilo.css` | Utilidades y estilo (celular primero). |
 | `jsQR.js`, `qrcode.js` | Librerías de QR (Apache-2.0 y MIT), las mismas de Invitarte. |
+
+## Página principal: lo que se cambia a mano
+- **WhatsApp del negocio y precios:** arriba de `sitio/app/portada.js` (`WHATSAPP`, `PLANES`, `POR_PERSONA`).
+  Sin número, los botones de contacto llevan al ejemplo en vivo.
+- **Dominio:** `sitio/index.html` usa `https://tesorero-comparsas.pages.dev/` en `canonical`, `og:url` y `og:image`
+  (la vista previa de WhatsApp necesita la dirección completa). Si el proyecto de Cloudflare tiene otro nombre o
+  dominio propio, cámbialo ahí.
+- Si cambias el diseño del ejemplo: `(cd sitio && python3 -m http.server 8765)` y `node herramientas/capturas.js`.
 
 ## Reglas de negocio
 - Los pagos **aprobados** se aplican a la cuota más antigua primero. Los comprobantes por revisar o rechazados no cuentan.
