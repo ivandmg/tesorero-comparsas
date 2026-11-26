@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es-BO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0a7a3d">
+<title>Tesorería</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Outfit:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../../../app/estilo.css">
+<link rel="icon" href="../../../app/icono.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top"><div class="top-in"><small>Panel del tesorero</small><h1 id="grupoNombre">Cargando…</h1><span class="sub" id="grupoSub"></span></div></header>
+<div class="franja"></div>
+<div id="cinta" hidden></div>
+<main class="wrap" id="vista"></main>
+<nav class="nav" aria-label="Secciones"><div class="nav-in">
+  <button data-v="resumen"><span class="i">🏠</span>Resumen</button>
+  <button data-v="miembros"><span class="i">👥</span>Comparseros</button>
+  <button data-v="revisar"><span class="i">🧾</span>Revisar<span class="badge" id="badgeRevisar" hidden>0</span></button>
+  <button data-v="cuotas"><span class="i">📅</span>Cuotas</button>
+  <button data-v="gastos"><span class="i">💸</span>Gastos</button>
+</div></nav>
+<script src="config.js"></script>
+<script src="../../../app/candado.js"></script>
+</body>
+</html>

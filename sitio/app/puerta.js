@@ -8,8 +8,8 @@
    - Anota quién entró a cada precarnavalero, para que nadie entre dos veces
      con la misma credencial.
    ========================================================= */
-(() => {
-  const { $, esc, fecha, fechaLarga, hora } = U;
+(async () => {
+  const { $, esc, fecha, hora } = U;
   const P = window.PUERTA || {};
   const cfg = Datos.config();
   const hoy = Nucleo.hoyISO();
@@ -18,15 +18,17 @@
   reg.ingresos = reg.ingresos || {};
   const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(reg)); } catch {} };
 
-  let copia = null;
-  function actualizarCopia() {
-    try { const c = Datos.copiaPuerta(); if (c && c.ok) { copia = c; reg.copia = c; guardar(); } } catch { copia = reg.copia || null; }
+  // Lista de quién está al día: se descarga cada 20 segundos y queda guardada para usarla sin señal
+  let copia = reg.copia || null;
+  async function actualizarCopia() {
+    try { const c = await Datos.copiaPuerta(); if (c && c.ok) { copia = c; reg.copia = c; guardar(); } } catch { /* sin señal: sigue la copia guardada */ }
     const el = $("#conexion");
-    el.textContent = copia ? `Lista de quién está al día: ${hora(copia.t)} · valida sin internet` : "Sin lista descargada · valida solo con la credencial";
-    el.className = "conexion" + (copia ? "" : " off");
+    const vieja = copia && Date.now() - copia.t > 60000;
+    el.textContent = copia ? `Lista de quién está al día: ${hora(copia.t)}${vieja ? " (sin señal, se usa la última)" : ""} · valida sin internet` : "Sin lista descargada · valida solo con la credencial";
+    el.className = "conexion" + (copia && !vieja ? "" : " off");
   }
-  actualizarCopia();
-  const g = (copia && copia.grupo) || { nombre: "Puerta", eventos: [] };
+  await actualizarCopia();
+  const g = (copia && copia.grupo) || cfg.info || { nombre: "Puerta", eventos: [] };
   $("#grupoNombre").textContent = g.nombre;
   if (g.ejemplo) $("#cinta").hidden = false;
 

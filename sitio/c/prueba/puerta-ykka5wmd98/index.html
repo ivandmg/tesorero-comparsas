@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es-BO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b1e12">
+<title>Puerta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Outfit:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../../../app/estilo.css">
+<link rel="icon" href="../../../app/icono.svg" type="image/svg+xml">
+</head>
+<body class="puerta">
+<header class="top"><div class="top-in"><small>Control de ingreso</small><h1 id="grupoNombre">Puerta</h1>
+  <select id="evento" aria-label="Precarnavalero" style="margin-top:6px"></select>
+  <p class="conexion" id="conexion"></p></div></header>
+<div id="cinta" hidden></div>
+<main class="wrap" style="max-width:520px;padding-bottom:40px">
+  <div class="camara">
+    <video id="video" playsinline muted></video>
+    <div class="marco"></div>
+    <button class="btn btn-primario" id="iniciar">Activar cámara</button>
+    <p id="sinCamara" hidden></p>
+  </div>
+  <div class="resultado" id="resultado" hidden></div>
+  <form class="manual" id="manualForm">
+    <input id="manual" placeholder="¿No lee el QR? Escribe el código" aria-label="Código de la credencial" autocapitalize="characters" autocomplete="off">
+    <button class="btn btn-primario">Validar</button>
+  </form>
+  <section class="panel" id="pruebas" hidden><div id="pruebasBtns"></div></section>
+  <section class="panel">
+    <h2>Ingresos</h2>
+    <p id="cuenta" class="gris" style="margin:0"></p>
+    <ul class="lista" id="historial"></ul>
+  </section>
+  <p class="gris chico centro" style="margin:0">Abre esta página una vez con internet antes del precarnavalero: después funciona sin señal. Usa un solo celular por entrada.</p>
+</main>
+<script src="config.js"></script>
+<script src="../../../app/candado.js"></script>
+</body>
+</html>

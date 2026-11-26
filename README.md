@@ -61,9 +61,41 @@ node --test pruebas/*.test.js               # pruebas
 2. Rama de producción: `main`. Preset: *None*. Comando de build: *(vacío)*. Directorio de salida: **`sitio`**.
 3. Guardar. Cada push a `main` se publica en uno o dos minutos. `sitio/_headers` pone las cabeceras de seguridad.
 
-## Lo que falta para la versión real (primer cliente)
-- Servidor en Google Apps Script (hojas: Miembros, Cuotas, Pagos, Gastos; comprobantes en una carpeta de Drive),
-  con la misma forma que `ejemplo.js`.
-- Panel del tesorero y puerta cifrados con contraseña (candado de Invitarte) y carpetas con código al azar.
-- Generador por cliente (como `plantillas.py` de Invitarte) que deje claves y contraseñas en `privado/`.
-- La puerta en modo compartido (varias entradas con el mismo registro), si algún cliente lo necesita.
+## Versión real: una comparsa nueva
+Cada comparsa tiene su propio servidor gratis en Google (una hoja de Google + una carpeta privada en Drive para los
+comprobantes) y sus páginas en `sitio/c/<carpeta>/`:
+
+| Página | Quién | Acceso |
+|---|---|---|
+| `c/<carpeta>/tesorero-XXXX/` | Tesorero | Contraseña (cifrada con el candado, como Invitarte) |
+| `c/<carpeta>/puerta-XXXX/` | Porteros | Otra contraseña; funciona sin internet |
+| `c/<carpeta>/m/?id=…&c=…` | Cada comparsero | Link personal firmado (sale del panel) |
+| `c/<carpeta>/cuentas/` | Todo el grupo | Público, solo totales |
+
+1. **Crear** (claves y contraseñas quedan en `privado/<carpeta>/`, que nunca va a GitHub):
+   ```bash
+   python3 herramientas/cliente.py nuevo --carpeta los-jochis --nombre "Comparsa Los Jochis" --tesorero "Marcelo" \
+     --fin 2027-02-28 --vence 2027-03-31 \
+     --cuota "Inscripción|150|2026-12-05" --cuota "Cuota diciembre|100|2026-12-20" \
+     --evento "2026-12-12|1er precarnavalero"
+   ```
+2. **Instalar el servidor:** pegar `privado/<carpeta>/servidor.gs` en sheets.new → Extensiones → Apps Script →
+   Implementar → Aplicación web (Ejecutar como: Yo · Acceso: Cualquier persona). Las instrucciones están al inicio del archivo.
+3. **Conectar** la URL `/exec`: `python3 herramientas/cliente.py conectar <carpeta> <url>`.
+4. Commit y push: Cloudflare publica. Entregar `privado/<carpeta>/LEEME.txt` (links y contraseñas) al tesorero por privado.
+
+Cómo funciona por dentro:
+- El servidor (`herramientas/servidor.gs`) incluye el mismo `nucleo.js` del sitio: el cálculo de deudas es idéntico.
+- El panel trabaja sobre una copia en el navegador y envía solo los cambios (`datos-servidor.js`); sin señal, guarda y envía
+  al volver. Varias personas pueden abrir el panel a la vez (gana el último cambio de cada fila).
+- Los comprobantes y fotos de gastos quedan **privados** en tu Drive; el panel los pide al servidor con su clave.
+- La configuración de cada página va en `config.js` (el sitio no permite scripts dentro del HTML).
+
+Probar sin Google (simulador local de Sheets/Drive con el servidor real):
+```bash
+node pruebas/simulador-google.js privado/<carpeta>/servidor.gs 8790 &
+python3 herramientas/cliente.py paginas <carpeta> --base http://localhost:8790/
+(cd sitio && python3 -m http.server 8765) &
+node pruebas/de-punta-a-punta.js <carpeta>
+python3 herramientas/cliente.py paginas <carpeta>      # al terminar: deja las páginas como estaban
+```

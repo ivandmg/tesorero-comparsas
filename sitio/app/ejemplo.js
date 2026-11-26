@@ -189,5 +189,10 @@ Recuerda que para entrar al {evento} hay que estar al día. ¡Gracias! 🎉`;
   const firmarLink = (id) => F.firmarLink(CFG.secreto, CFG.grupo, id);
   const config = () => ({ ...CFG });
 
-  return { config, estado, escribir, reiniciar, imagenComprobante, miembro, subirComprobante, cuentas, copiaPuerta, firmarLink };
+  // Para el panel: abre la imagen de un comprobante o de un gasto (en el ejemplo ya está en el navegador)
+  const imagenAsync = async (ref) => {
+    if (ref === "ejemplo") return null;
+    return ref || null;
+  };
+  return { config, estado, escribir, reiniciar, imagenComprobante, imagenAsync, miembro, subirComprobante, cuentas, copiaPuerta, firmarLink };
 })();

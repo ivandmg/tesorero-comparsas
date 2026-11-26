@@ -5,9 +5,14 @@
    Datos: window.Datos (ejemplo.js en la demostración; el servidor de
    Google en la versión real, con la misma forma).
    ========================================================= */
-(() => {
+(async () => {
   const { $, esc, bs, fecha, cuando, aviso, hoja, verImagen, reducir, whatsapp } = U;
-  const N = Nucleo, D = window.Datos, P = window.PANEL || {};
+  const N = Nucleo, D = window.Datos, P = window.PANEL || (window.SERVIDOR && window.SERVIDOR.panel) || {};
+  if (D.iniciar) {
+    $("#vista").innerHTML = `<p class="vacio">Cargando la tesorería…</p>`;
+    try { await D.iniciar(); }
+    catch { $("#vista").innerHTML = `<section class="panel centro"><h2>Sin conexión</h2><p class="gris" style="margin:0">No se pudo abrir la tesorería. Revisa tu internet y vuelve a cargar la página.</p><button class="btn btn-primario" id="reintentar">Reintentar</button></section>`; $("#reintentar").onclick = () => location.reload(); return; }
+  }
   let st = D.estado();
   const T = N.TERMINOS[st.grupo.tipo] || N.TERMINOS.comparsa;
   const hoy = N.hoyISO();
@@ -44,9 +49,16 @@
   const mensajeRecordatorio = (m) => N.plantilla(st.grupo.mensajes.recordatorio, datosMensaje(m));
 
   /* ---------- Pantalla ---------- */
-  $("#grupoNombre").textContent = st.grupo.nombre;
-  $("#grupoSub").textContent = `${st.grupo.gestion || ""} · Tesorería`;
-  document.title = "Tesorería · " + st.grupo.nombre;
+  function cabecera() {
+    $("#grupoNombre").textContent = st.grupo.nombre;
+    $("#grupoSub").innerHTML = `${esc(st.grupo.gestion || "")} · Tesorería${D.real ? ` · <span id="nube">✓ Guardado</span>` : ""}`;
+    document.title = "Tesorería · " + st.grupo.nombre;
+  }
+  cabecera();
+  if (D.alEstadoNube) D.alEstadoNube((e) => {
+    const el = $("#nube"); if (!el) return;
+    el.textContent = { ok: "✓ Guardado en la nube", guardando: "Guardando…", error: "⚠ Sin conexión: se guardará al volver internet", vencido: "⚠ El servicio venció: ya no se guardan cambios" }[e] || "";
+  });
   if (st.grupo.ejemplo) $("#cinta").hidden = false;
 
   function pintar() {
@@ -301,7 +313,7 @@
     const m = miembro(id); if (!m) return;
     if (acc === "marcarEnviado") m.enviado = true;
     if (acc === "marcarRecordado") st.recordados[id] = new Date().toISOString();
-    D.escribir(st); calcular(); pintar(); if (abierta) abierta.repintar();
+    try { D.escribir(st); } catch { /* sin espacio */ } calcular(); pintar(); if (abierta) abierta.repintar();
   }
 
   /* ---------- Pegar desde Excel ---------- */
@@ -367,6 +379,8 @@
       <form class="panel" data-form="ajustes">
         <h2>Datos</h2>
         <div class="dos">
+          <label class="campo" style="grid-column:1/-1">Nombre de la ${T.grupo}<input name="nombre" required maxlength="80" value="${esc(g.nombre || "")}"></label>
+          <label class="campo">Gestión<input name="gestion" maxlength="40" value="${esc(g.gestion || "")}"></label>
           <label class="campo">Nombre del tesorero<input name="tesorero" maxlength="40" value="${esc(g.tesorero || "")}"></label>
           <label class="campo">Celular del tesorero<input name="celTesorero" inputmode="tel" maxlength="20" value="${esc(g.celTesorero || "")}"></label>
           <label class="campo">Titular de la cuenta<input name="titular" maxlength="80" value="${esc(g.pago.titular || "")}"></label>
@@ -413,8 +427,17 @@
       case "copiar":
         try { await navigator.clipboard.writeText(links[id]); aviso("Link copiado"); } catch { prompt("Copia el link:", links[id]); }
         break;
-      case "verComprobante": { const src = D.imagenComprobante(pago, st); if (src) verImagen(src, "Comprobante · " + bs(pago.monto)); break; }
-      case "verGasto": { const g = st.gastos.find((x) => x.id === a.dataset.g); if (g && g.foto) verImagen(g.foto, g.concepto); break; }
+      case "verComprobante": {
+        const src = D.real ? await D.imagenAsync(pago.comprobante) : D.imagenComprobante(pago, st);
+        if (src) verImagen(src, "Comprobante · " + bs(pago.monto)); else aviso("No se pudo abrir el comprobante.", "mal");
+        break;
+      }
+      case "verGasto": {
+        const g = st.gastos.find((x) => x.id === a.dataset.g); if (!g || !g.foto) break;
+        const src = D.real ? await D.imagenAsync(g.foto) : g.foto;
+        if (src) verImagen(src, g.concepto); else aviso("No se pudo abrir la foto.", "mal");
+        break;
+      }
       case "borrarGasto":
         if (confirm("¿Borrar este gasto? También sale de la página de cuentas claras.")) { st.gastos = st.gastos.filter((x) => x.id !== a.dataset.g); guardar("Gasto borrado"); }
         break;
@@ -493,12 +516,12 @@
       st.gastos.push(g); guardar("Gasto guardado");
     } else if (tipo === "ajustes") {
       const g = st.grupo;
-      Object.assign(g, { tesorero: v.tesorero.trim(), celTesorero: v.celTesorero.trim(), pais: v.pais.replace(/\D/g, "") || "591", fin: v.fin || g.fin });
+      Object.assign(g, { nombre: v.nombre.trim() || g.nombre, gestion: v.gestion.trim(), tesorero: v.tesorero.trim(), celTesorero: v.celTesorero.trim(), pais: v.pais.replace(/\D/g, "") || "591", fin: v.fin || g.fin });
       Object.assign(g.pago, { titular: v.titular.trim(), banco: v.banco.trim() });
       g.mensajes = { link: v.mLink, recordatorio: v.mRec };
       g.eventos = String(v.eventos).split("\n").map((l) => l.trim().match(/^(\d{4}-\d{2}-\d{2})\s+(.+)$/)).filter(Boolean)
         .map((m, i) => ({ id: "e" + (i + 1), fecha: m[1], nombre: m[2].slice(0, 60) }));
-      guardar("Ajustes guardados");
+      cabecera(); guardar("Ajustes guardados");
     }
   }
 
@@ -508,7 +531,9 @@
     busca = e.target.value;
     $("#listaMiembros").innerHTML = filtrados().map(filaMiembro).join("") || `<li class="vacio" style="display:block">Nadie con ese nombre.</li>`;
   });
-  addEventListener("storage", () => { st = D.estado(); calcular(); pintar(); }); // el comparsero subió un comprobante en otra pestaña
+  // Cambios que llegan de afuera: un comparsero subió un comprobante (servidor) o se cambió algo en otra pestaña (ejemplo)
+  const recargar = () => { st = D.estado(); calcular(); cabecera(); pintar(); if (abierta) abierta.repintar(); firmarLinks().then(() => { if (abierta) abierta.repintar(); }); };
+  if (D.alCambiar) D.alCambiar(recargar); else addEventListener("storage", recargar);
 
   calcular(); pintar();
   firmarLinks().then(() => { if (abierta) abierta.repintar(); });
