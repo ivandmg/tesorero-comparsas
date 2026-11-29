@@ -62,17 +62,23 @@ function celda(t, max) {
   return /^[=+\-@\t\r]/.test(v) ? "'" + v : v;
 }
 const txt = (v) => String(v == null ? "" : v).replace(/^'/, "");
+// Sheets convierte "2026-12-05" en fecha y "76000001" en número: aquí se vuelve a texto
+function fechaTxt(v) {
+  if (v instanceof Date && !isNaN(v)) return Utilities.formatDate(v, libro().getSpreadsheetTimeZone(), "yyyy-MM-dd");
+  const t = txt(v).trim(), m = t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); // por si alguien la escribió a mano (dd/mm/aaaa)
+  return m ? `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}` : t.slice(0, 10);
+}
 const num = (v) => N.r2(Number(String(v).replace(",", ".")) || 0);
 const si = (v) => v === true || v === "Sí" || v === "TRUE";
 
 /* Filas ↔ objetos */
-const aMiembro = (f) => ({ id: txt(f[0]), nombre: txt(f[1]), cel: txt(f[2]), extra: txt(f[3]), factor: f[4] === "" ? 1 : num(f[4]) || 1, enviado: si(f[5]), baja: si(f[6]), alta: txt(f[7]) });
+const aMiembro = (f) => ({ id: txt(f[0]), nombre: txt(f[1]), cel: txt(f[2]), extra: txt(f[3]), factor: f[4] === "" ? 1 : num(f[4]) || 1, enviado: si(f[5]), baja: si(f[6]), alta: fechaTxt(f[7]) });
 const deMiembro = (m) => [m.id, celda(m.nombre, 80), celda(m.cel, 20), celda(m.extra, 60), String(m.factor == null ? 1 : m.factor), m.enviado ? "Sí" : "No", m.baja ? "Sí" : "No", m.alta || ""];
-const aCuota = (f) => ({ id: txt(f[0]), concepto: txt(f[1]), monto: num(f[2]), vence: txt(f[3]), para: txt(f[4]) ? txt(f[4]).split(/[\s,]+/).filter(Boolean) : undefined });
+const aCuota = (f) => ({ id: txt(f[0]), concepto: txt(f[1]), monto: num(f[2]), vence: fechaTxt(f[3]), para: txt(f[4]) ? txt(f[4]).split(/[\s,]+/).filter(Boolean) : undefined });
 const deCuota = (c) => [c.id, celda(c.concepto, 60), String(c.monto), c.vence, (c.para || []).join(" ")];
-const aPago = (f) => ({ id: txt(f[0]), miembro: txt(f[1]), monto: num(f[3]), fecha: txt(f[4]), estado: txt(f[5]), via: txt(f[6]), nota: txt(f[7]), motivo: txt(f[8]), comprobante: txt(f[9]) || null, t: Number(f[10]) || 0, revisado: Number(f[11]) || 0 });
+const aPago = (f) => ({ id: txt(f[0]), miembro: txt(f[1]), monto: num(f[3]), fecha: fechaTxt(f[4]), estado: txt(f[5]), via: txt(f[6]), nota: txt(f[7]), motivo: txt(f[8]), comprobante: txt(f[9]) || null, t: Number(f[10]) || 0, revisado: Number(f[11]) || 0 });
 const dePago = (p, nombre) => [p.id, p.miembro, celda(nombre, 80), String(p.monto), p.fecha, p.estado, p.via, celda(p.nota, 200), celda(p.motivo, 120), p.comprobante || "", String(p.t || Date.now()), p.revisado ? String(p.revisado) : ""];
-const aGasto = (f) => ({ id: txt(f[0]), concepto: txt(f[1]), monto: num(f[2]), fecha: txt(f[3]), detalle: txt(f[4]), foto: txt(f[5]) || null });
+const aGasto = (f) => ({ id: txt(f[0]), concepto: txt(f[1]), monto: num(f[2]), fecha: fechaTxt(f[3]), detalle: txt(f[4]), foto: txt(f[5]) || null });
 const deGasto = (g) => [g.id, celda(g.concepto, 80), String(g.monto), g.fecha, celda(g.detalle, 140), g.foto || ""];
 
 function guardarFila(nombre, id, valores) {

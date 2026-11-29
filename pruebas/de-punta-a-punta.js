@@ -74,7 +74,7 @@ const ok = (c, t) => { console.log((c ? "✓ " : "✗ ") + t); if (!c) fallas++;
   ok(true, "el comprobante privado se ve en el panel");
   await p.fill(".comprobante input", "160"); // pagó la cuota de prueba y la inscripción
   await p.click('[data-acc="aprobar"]');
-  ok(await esperar(async () => { const h = await hoja("Pagos"); return h[1][5] === "aprobado" && h[1][3] === "160"; }), "aprobado en la hoja con el monto corregido (Bs 160)");
+  ok(await esperar(async () => { const h = await hoja("Pagos"); return h[1][5] === "aprobado" && Number(h[1][3]) === 160; }), "aprobado en la hoja con el monto corregido (Bs 160)");
 
   // 7. Ana ya está al día y tiene credencial
   await m.reload(); await m.waitForSelector(".credencial", { timeout: 15000 });

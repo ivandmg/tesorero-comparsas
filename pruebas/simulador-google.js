@@ -13,10 +13,16 @@ const sinSigno = (arr) => Buffer.from(arr.map((b) => (b + 256) % 256));
 function Rango(h, f, c, nf, nc) {
   const r = {
     getValues: () => Array.from({ length: nf }, (_, i) => Array.from({ length: nc }, (_, j) => ((h.datos[f - 1 + i] || [])[c - 1 + j] ?? ""))),
-    setValues: (v) => { v.forEach((fila, i) => { h.datos[f - 1 + i] = h.datos[f - 1 + i] || []; fila.forEach((x, j) => (h.datos[f - 1 + i][c - 1 + j] = x)); }); return r; },
+    setValues: (v) => { v.forEach((fila, i) => { h.datos[f - 1 + i] = h.datos[f - 1 + i] || []; fila.forEach((x, j) => (h.datos[f - 1 + i][c - 1 + j] = comoSheets(x))); }); return r; },
     setFontWeight: () => r, setBackground: () => r, setFontColor: () => r, setNumberFormat: () => r,
   };
   return r;
+}
+function comoSheets(x) {
+  if (x == null) return "";
+  if (typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x)) { const [y, m, d] = x.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d, 4)); } // medianoche en Bolivia
+  if (typeof x === "string" && /^-?\d+(\.\d+)?$/.test(x)) return Number(x);
+  return x;
 }
 function Hoja(nombre) {
   const h = { nombre, datos: [] };
@@ -24,7 +30,8 @@ function Hoja(nombre) {
     getName: () => h.nombre, setName: (n) => { h.nombre = n; return h; },
     getLastRow: () => h.datos.length,
     getRange: (f, c, nf = 1, nc = 1) => (typeof f === "string" ? Rango(h, 1, 1, 0, 0) : Rango(h, f, c, nf, nc)),
-    appendRow: (v) => { h.datos.push(v.map((x) => (x == null ? "" : x))); return h; },
+    // Como Sheets: "2026-12-05" se vuelve fecha y "76000001" número, aunque se escriban como texto
+    appendRow: (v) => { h.datos.push(v.map(comoSheets)); return h; },
     deleteRow: (n) => { h.datos.splice(n - 1, 1); },
     setFrozenRows: () => h,
     protect: () => { const p = { setDescription: () => p, setWarningOnly: () => p }; return p; },
@@ -35,6 +42,7 @@ const libro = { hojas: [Hoja("Hoja 1")] };
 const SpreadsheetApp = { getActiveSpreadsheet: () => ({
   getSheetByName: (n) => libro.hojas.find((h) => h.nombre === n) || null,
   getSheets: () => libro.hojas,
+  getSpreadsheetTimeZone: () => "America/La_Paz",
   insertSheet: (n) => { const h = Hoja(n); libro.hojas.push(h); return h; },
 }) };
 
