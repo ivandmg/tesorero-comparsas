@@ -209,3 +209,9 @@ details p { margin: 0; padding: 0 18px 16px; color: var(--gris); }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
 @media (max-width: 899px) { .serpentina.s1 { top: auto; bottom: 46%; right: -150px; opacity: .8; } .serpentina.s2 { bottom: 8px; } }
+
+/* Precio tachado + precio de lanzamiento */
+.precio s { font-family: var(--titulo); font-size: 1.35rem; font-weight: 700; color: var(--gris); text-decoration-color: var(--magenta); text-decoration-thickness: 3px; line-height: 1.1; }
+.plan.destacado .precio s { color: #cfe9d8; text-decoration-color: var(--amarillo); }
+.plan-lanz { justify-self: start; margin: 4px 0 6px; background: var(--magenta); color: #fff !important; opacity: 1 !important; font-size: .72rem !important; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; }
+.plan.destacado .plan-lanz { background: var(--amarillo); color: var(--verde-noche) !important; }

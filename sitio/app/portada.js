@@ -4,12 +4,12 @@
    ========================================================= */
 const WHATSAPP = "59165060795"; // número de WhatsApp del negocio con código de país, solo dígitos
 
+// antes = precio normal (se muestra tachado); precio = precio de lanzamiento
 const PLANES = [
-  { nombre: "Comparsa chica", hasta: 50, precio: 300, nota: "Hasta 50 comparseros" },
-  { nombre: "Comparsa mediana", hasta: 100, precio: 450, nota: "Hasta 100 comparseros", destacado: "Recomendado" },
-  { nombre: "Comparsa grande", hasta: 200, precio: 600, nota: "Hasta 200 comparseros" },
+  { nombre: "Comparsa chica", hasta: 12, precio: 300, antes: 500, nota: "Hasta 12 comparseros" },
+  { nombre: "Comparsa mediana", hasta: 20, precio: 450, antes: 650, nota: "De 13 a 20 comparseros", destacado: "Recomendado" },
+  { nombre: "Comparsa grande", precio: 600, antes: 800, nota: "Más de 20 comparseros" },
 ];
-const POR_PERSONA = { precio: 8, minimo: 300 }; // alternativa: Bs por comparsero
 
 (() => {
   const $ = (s) => document.querySelector(s);
@@ -22,11 +22,11 @@ const POR_PERSONA = { precio: 8, minimo: 300 }; // alternativa: Bs por comparser
       ${p.destacado ? `<span class="plan-tag">${p.destacado}</span>` : ""}
       <h3>${p.nombre}</h3>
       <p class="plan-nota">${p.nota}</p>
-      <p class="precio">${p.antes ? `<s>${bs(p.antes)}</s>` : ""}<strong>${bs(p.precio)}</strong><span>por toda la gestión</span></p>
-      <p class="plan-por">Unos ${bs(Math.ceil(p.precio / p.hasta))} por comparsero si son ${p.hasta}</p>
+      <p class="precio">${p.antes ? `<s aria-label="Precio normal ${bs(p.antes)}">${bs(p.antes)}</s><span class="plan-lanz">Precio de lanzamiento</span>` : ""}<strong>${bs(p.precio)}</strong><span>por toda la gestión</span></p>
+      <p class="plan-por">${p.antes ? `Ahorras ${bs(p.antes - p.precio)} · ` : ""}${p.hasta ? `unos ${bs(Math.ceil(p.precio / p.hasta))} por comparsero si son ${p.hasta}` : "sin límite de comparseros"}</p>
       <a class="btn ${p.destacado ? "btn-amarillo" : "btn-verde"}" data-wa="Hola, me interesa el plan ${p.nombre} (${bs(p.precio)}) del Tesorero digital. Somos __ comparseros." href="ejemplo/">Lo quiero</a>
     </article>`).join("");
-  $("#porPersona").innerHTML = `¿Prefieres pagar por persona? <strong>${bs(POR_PERSONA.precio)} por comparsero</strong> (mínimo ${bs(POR_PERSONA.minimo)}). ¿Más de 200? Te cotizamos.`;
+  $("#porPersona").innerHTML = `¿No sabes qué plan te toca? Escríbenos y te ayudamos a elegir.`;
 
   // WhatsApp: con número, todos los botones abren el chat con su mensaje
   const botones = document.querySelectorAll("[data-wa]");
